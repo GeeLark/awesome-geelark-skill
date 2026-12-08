@@ -1,284 +1,186 @@
 # Awesome GeeLark Skill
 
-> 🚀 GeeLark Cloud Phone API automation for AI agents
+> 🚀 Manage cloud phones and publish to social media by talking to your AI agent.
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Experimental-orange.svg)]()
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)
 
----
+**“Did yesterday’s Reel go live on all three accounts?”**
 
-> ⚠️ **WARNING: EXPERIMENTAL PROJECT**
->
-> Use this skill with AI agents (OpenClaw, Claude, GPT, etc.) to automate GeeLark Cloud Phone operations. **Do not deploy it in production environments** without thorough testing and validation, or without fully understanding the AI's instruction-following reliability.
->
-> - Expect API responses to change without notice.
-> - Prepare for manual intervention in some automation flows.
-> - Review all operations before execution.
-> - Use only after fully understanding the risks.
+You could open each account and check. Or ask your agent. With Awesome GeeLark Skill, it can look up the scheduled posts in [GeeLark](https://www.geelark.com/), check each account, and bring back the links it can verify.
 
----
+If one post is missing, keep the conversation going.
 
-## 📋 Overview
+> “Check what happened on the third account. If the Reel is already there, send me the link. Don’t post it again.”
 
-GeeLark Skill provides automation for GeeLark Cloud Phone service, enabling AI agents to manage cloud phones, automate social media apps, and execute RPA tasks across 9 major social platforms.
+[Quick start](#quick-start) · [More examples](#more-examples) · [What's inside](#whats-inside)
 
+> [!WARNING]
+> **Experimental project.** Start with a test account. Review the accounts, content, timing, and costs before you let an agent act. Apps change, and some steps may need your help.
 
----
+## ✨ What can you do?
 
-## ✨ Features
+- 📱 **Manage cloud phones.** Create a phone, start it, open an app, and leave it on the screen you need.
+- 🎬 **Schedule social posts.** Match each video and caption to the right account and check the scheduled time.
+- 👥 **Work across accounts.** Give the agent a list of phones and get a result for each one.
+- 🔎 **Check what happened.** Find a published post, investigate a failed task, or pick up an interrupted run without repeating completed work.
+- 🌐 **Check proxy usage.** See whether a proxy IP is already assigned to a cloud phone or browser profile in the groups you can access.
 
-- 📱 **Cloud Phone Management** - Create, start, stop, delete cloud phones
-- 🔧 **App Automation** - Install, start, stop apps automatically
-- 🤖 **RPA Tasks** - Built-in automation for TikTok, Instagram, Facebook, YouTube, Reddit, Threads, Pinterest, X
+<a id="quick-start"></a>
 
----
+## 🚀 Quick start
 
-## ⚙️ Requirements
+You'll need a [GeeLark account](https://www.geelark.com/), Node.js with npm, and an AI agent that can run terminal commands, such as Claude Code, Codex, or OpenClaw. If your agent runs on a remote machine, set it up there.
 
-```bash
-# Install system dependencies
-# macOS:   brew install android-platform-tools
-# Ubuntu:  sudo apt install adb
+### 1. Install the CLI and skills
 
-# Install Python dependencies (recommended: use virtual environment)
-python3 -m venv .venv
-source .venv/bin/activate
-pip install requests uiautomator2
-```
-
-> 💡 **First time setup?** Run the doctor diagnostic to verify all dependencies:
-> ```bash
-> python scripts/doctor.py
-> ```
-
----
-
-## 🚀 Quick Start
-
-
-### Configure Credentials
-
-#### Initialization configuration file
+Unzip the download. From the directory containing `awesome-geelark-skill/`, run the commands below. Skip anything you've already installed.
 
 ```bash
-python3 scripts/init_config.py
+npm install -g geelark-cli
+npx skills@latest add geelark-tech/geelark-cli
+npx skills@latest add ./awesome-geelark-skill
 ```
 
-This creates `assets/config.json` with your credentials (protected by `.gitignore`).
+Choose your agent when prompted. The [official GeeLark CLI skills](https://github.com/GeeLark/geelark-cli/tree/main/skills) teach it individual commands. Awesome GeeLark Skill shows it how to put those commands together and check the result.
 
-#### Get GeeLark API credentials
+<details>
+<summary>📁 Prefer to install the skill manually?</summary>
 
-1. Visit [GeeLark](https://www.geelark.com/) and register an account
-2. Download and log in to GeeLark, switch to the **API** tab, and generate your **API Key** and **Bearer Token**
-3. Fill in your **APP ID**, **API Key**, and **Bearer Token** into `config.json`
-4. Enter your proxy settings in the **Proxy** field
-5. Start managing cloud phones through the agent
+Copy the entire `awesome-geelark-skill/` folder to the location your agent reads. Keep the scripts and references together.
 
-### Agent Usage Examples
+| Agent | Skill location |
+|---|---|
+| Codex, Cursor, Gemini CLI, Pi, Antigravity CLI, OpenCode, GitHub Copilot | [`.agents/skills/` in your project](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) |
+| Claude Code | [`.claude/skills/` in your project](https://code.claude.com/docs/en/skills) |
+| OpenClaw | [`skills/` in the active workspace](https://docs.openclaw.ai/tools/skills) |
+| Hermes Agent | [`~/.hermes/skills/` for the default profile](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) |
+| Grok Bot | [Save a private skill](https://docs.grok.com/grok-bot/skills-routines-and-automations) on the bot's cloud computer and keep the full folder available. |
 
-Once configured, simply tell your AI agent what you want to do:
+</details>
 
-#### Create a Cloud Phone
-```
-"Create a new cloud phone with Android 15"
-"Create a phone with proxy serial number 10"
-```
-
-#### View Your Cloud Phones
-```
-"Show me all my cloud phones and their status"
-```
-
-#### Start and Connect to a Phone
-```
-"Start phone Android13 and connect to it"
-```
-
-#### Install an App
-```
-"Install TikTok on phone Android13"
-```
-
-#### Run RPA Tasks
-```
-"Run the TikTok warmup task on phone Android13"
-"Publish a video to Instagram from phone Android15"
-```
-
-#### Manage Multiple Phones
-```
-"Start 3 phones and install Facebook on all of them"
-"Stop all running phones and save logs"
-```
-
-The agent handles all the complexity:
-- ✅ Balance checking before operations
-- ✅ Phone startup and ADB connection
-- ✅ App installation with correct parameters
-- ✅ Session tracking and auto-close
-- ✅ Operation logging and error handling
-
----
-
-## 📦 Contents
-
-### Scripts
-
-| Script | Purpose |
-|--------|---------|
-| `doctor.py` | **Diagnostic tool** - Check dependencies, network, ADB, API, and uiautomator2 |
-| `ui_smoke_test.py` | **uiautomator2 smoke test** - Test device connectivity with per-step timeouts |
-| `install_app.py` | **App installer** - Search and install apps with versionCode sorting and strict candidate matching |
-| `handle_android_permissions.py` | **Permission dialog handler** - Auto-dismiss Android permission/system dialogs (curly quotes supported) |
-| `error_codes.py` | **Error classification** - Structured error codes with recommendations |
-| `geelark_client.py` | Core API client with safety mechanisms |
-| `geelark_boot_helper.py` | Boot and ADB connection helper with structured stage output and failDetails reporting |
-| `phone_manager.py` | Multi-device management with auto-close |
-| `cloudphone_logger.py` | Operation logging with signed URL sanitization |
-| `delete_helper.py` | Double-confirmation delete helper |
-| `init_config.py` | Configuration initialization |
-| `create_phone_profile.py` | Create cloud phones with proxy configuration |
-| `utils.py` | Utility functions |
-
-### Reference Documentation
-
-| Document | Description |
-|----------|-------------|
-| [API Reference](references/api_reference.md) | Complete endpoint list and parameters |
-| [Error Codes](references/error_codes.md) | All error codes and solutions |
-| [Best Practices](references/best_practices.md) | Safety and performance tips |
-| [RPA Tasks](references/rpa_tasks.md) | RPA tasks for 9 platforms |
-| [Cloud Phone Operations](references/cloudphone_operations.md) | ADB and uiautomator2 guide |
-| [Auto-Close](references/auto_close.md) | Auto-close mechanism |
-
----
-
-## 🛡️ Safety Mechanisms
-
-| Mechanism | Description |
-|-----------|-------------|
-| **Balance Check** | Auto-checks balance before starting cloud phones |
-| **Energy Saving** | Auto enables `energySavingMode=1` to reduce costs |
-| **Deletion Safeguards** | Anti-automation mechanism: requires interactive terminal, explicit ID + 'YES' confirmation, and enforced delays to prevent scripted or accidental deletion |
-| **Auto-Close** | `PhoneManager` auto-closes idle devices |
-| **Endpoint Whitelist** | Only documented endpoints can be called |
-| **Logging** | All operations logged to `logs/cloudphone/` with sensitive data masked |
-
----
-
-## 🔧 Diagnostic & Testing Tools
-
-### Doctor Diagnostic
-
-Check all dependencies and services before running cloud phone operations:
+### 2. Connect your GeeLark account
 
 ```bash
-# Basic check (environment, ADB, network, API)
-python scripts/doctor.py
-
-# Include phone-specific checks
-python scripts/doctor.py --phone-id <phone_id>
-
-# Include uiautomator2 connectivity test
-python scripts/doctor.py --phone-id <phone_id> --serial 192.168.1.100:5555
-
-# Output as JSON (for programmatic use)
-python scripts/doctor.py --json
+geelark-cli auth status
 ```
 
-### uiautomator2 Smoke Test
-
-If uiautomator2 operations seem slow or hang, run the smoke test:
+Already signed in? Skip to step 3. Otherwise, open [GeeHub → API](https://help.geelark.com/API-2f50be7d9e4180358f4ee14f4c958889) in the GeeLark desktop app. Copy your Bearer Token and enter it privately when the CLI prompts you.
 
 ```bash
-# Test connectivity and UI dump (30s timeout per step)
-python scripts/ui_smoke_test.py 192.168.1.100:5555
-
-# Test with app start
-python scripts/ui_smoke_test.py 192.168.1.100:5555 --package com.zhiliaoapp.musically
-
-# Custom timeout
-python scripts/ui_smoke_test.py 192.168.1.100:5555 --timeout 60
+geelark-cli config init
+geelark-cli auth status
 ```
 
-### App Installer
+Keep your token out of chat and the skill folder.
 
-Install apps with versionCode sorting and strict candidate matching:
+### 3. Ask your first question
+
+Open your agent and paste this in.
+
+```text
+Use Awesome GeeLark Skill to show me my cloud phones, grouped by status.
+Don't start or stop anything.
+```
+
+Pick a phone from the list. Now you can ask for it by name.
+
+<a id="more-examples"></a>
+
+## 💬 More examples
+
+Replace the sample names with your own. Each example is a separate request.
+
+### 📱 Get a phone ready
+
+```text
+Start Studio-01 and open TikTok. If it isn't installed, install it first.
+Stop at the sign-in screen and show me a screenshot. Leave the phone running.
+```
+
+### 🎬 Schedule a Reel
+
+```text
+Schedule the attached video as an Instagram Reel on Studio-US for
+Friday at 6 PM New York time. Use the caption in caption.txt.
+Show me the account, scheduled time, and task ID.
+```
+
+### 👥 Check three phones at once
+
+```text
+Check whether YouTube is installed on Studio-01, Studio-02, and Studio-03.
+Show me the version on each phone. Don't install or update anything.
+```
+
+### 🔄 Pick up where you left off
+
+```text
+We scheduled five posts before the connection dropped.
+Check which ones GeeLark accepted and show me what's missing.
+Don't submit anything yet.
+```
+
+### 🌐 Check a proxy before creating a phone
+
+```text
+Is the proxy named London-02 already in use? Check cloud phones and
+browser profiles. Tell me which groups you could check.
+```
+
+## 🤖 What happens behind the scenes?
+
+For a scheduled Reel, the agent checks the signed-in account, finds a matching GeeLark automation template, prepares the video, and reads back the schedule. When you ask whether it went live, the agent looks for evidence on the intended account. A task ID alone only tells you that GeeLark accepted the request.
+
+If a request times out, the agent checks for an existing task before trying again. If three accounts succeed and one fails, it can focus on the fourth.
+
+## 🛡️ Before you give your agent the keys
+
+- **Deleting a phone or browser profile?** The agent should show you the names, IDs, and possible data loss, then wait for explicit confirmation. This is an [instruction to the agent](SKILL.md#confirm-environment-deletion), not a lock on the CLI.
+- **Using a shared workspace?** Keep screenshots, UI trees, and task records in a private folder outside the skill. Redact them before sharing.
+- **Connecting over ADB?** Only enable or refresh ADB on a phone you've authorized. The agent can recognize a request automatically, but it still needs permission to change device settings.
+
+<a id="whats-inside"></a>
+
+## 📦 What's inside
+
+| Guide | What it covers |
+|---|---|
+| [SKILL.md](SKILL.md) | How the agent chooses a workflow |
+| [Social publishing](references/social-publishing.md) | Media, captions, scheduling, and publication checks |
+| [Social actions](references/social-actions.md) | Likes, comments, follows, and profile edits |
+| [New phones](references/new-phone.md) | Proxies, app installation, and startup |
+| [Android navigation](references/fast_navigation.md) | Finding controls and checking the screen |
+| [Results and recovery](references/cli_workflow.md) | Partial failures, timeouts, and safe retries |
+
+<details>
+<summary>🔧 Android setup and offline tests</summary>
+
+For Python-based Android navigation, use Python 3.10 or later with ADB on your PATH. From the skill folder, install the [UI dependencies](requirements-ui.txt) in a virtual environment.
 
 ```bash
-# Search and install TikTok
-python scripts/install_app.py --phone-id <phone_id> --name TikTok
-
-# Exclude TikTok Lite
-python scripts/install_app.py --phone-id <phone_id> --name TikTok --exclude Lite
-
-# Install specific version
-python scripts/install_app.py --phone-id <phone_id> --name Instagram --version-id <appVersionId>
+python3 -m pip install -r requirements-ui.txt
 ```
 
-### Permission Dialog Handler
+The connection helper passes the login code through standard input on the host. Device-side processes may still see the login argument. Use trusted devices. The optional `--refresh-adb` flag changes ADB settings.
 
-Auto-dismiss Android permission/system dialogs after app install:
+Run the offline tests from the skill folder.
 
 ```bash
-# Allow all permissions
-python scripts/handle_android_permissions.py 192.168.1.100:5555
-
-# Deny all permissions
-python scripts/handle_android_permissions.py 192.168.1.100:5555 --action deny
-
-# Handle up to 10 dialogs
-python scripts/handle_android_permissions.py 192.168.1.100:5555 --max-retries 10
+python3 scripts/checks/run_all.py
 ```
 
----
+Tested with GeeLark CLI 1.0.32 (command help and offline fixtures only). To verify live compatibility, check the current command help and response fields on a test account.
 
-## ⚠️ Common Error Codes
-
-| Code | Description | Action |
-|------|-------------|--------|
-| `0` | Success | ✅ |
-| `41001` | Balance not enough | Recharge account |
-| `42001` | Cloud phone does not exist | Check phone ID |
-| `42002` | Cloud phone is not running | Start phone first |
-
-**See**: [Error Codes](references/error_codes.md) for complete list.
-
----
-
-## 📝 Important Notes
-
-1. **Auto-Configuration**: Scripts automatically load credentials from `assets/config.json`. Please do not fill in sensitive credentials via AI.
-2. **Deletion Safety**: Direct delete calls are blocked by default. The system uses `scripts/delete_helper.py` for double confirmation. Ensure your AI agent strictly follows instructions and executes deletions with caution.
-3. **Logging**: All operation logs are saved in the `logs/cloudphone/` directory.
-4. **Phone ID Storage**: `create_phone_profile.py` now saves phone IDs to `~/.geelark/last_created_phone_id.txt` by default. Use `--output` to customize the path.
-
----
-
-## 📁 File Structure
-
-```
-geelark-api-skill/
-├── README.md                # This file
-├── SKILL.md                 # Agent usage guide
-├── LICENSE                  # Apache License 2.0
-├── assets/                  # Configuration files
-├── scripts/                 # Python utilities (12 files)
-├── references/              # Documentation (6 files)
-└── examples/                # Usage examples
-```
-
----
+</details>
 
 ## 🔗 Links
 
-- [GeeLark Official API Docs](https://github.com/GeeLark/geelark-openapi)
-
+[GeeLark](https://www.geelark.com/) · [Help Center](https://help.geelark.com/) · [GeeLark CLI](https://github.com/GeeLark/geelark-cli) · [API documentation](https://github.com/GeeLark/geelark-openapi)
 
 ## 📄 License
 
-Apache License 2.0
-
+[Apache License 2.0](LICENSE)
 
 ---
 

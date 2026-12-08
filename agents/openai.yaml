@@ -1,0 +1,7 @@
+interface:
+  display_name: "GeeLark Task Workflows"
+  short_description: "Combine CLI capabilities into verified social media workflows"
+  brand_color: "#2563EB"
+  default_prompt: "Use $awesome-geelark-skill to plan and complete my GeeLark task, choosing suitable automation templates and verifying each result."
+policy:
+  allow_implicit_invocation: true
